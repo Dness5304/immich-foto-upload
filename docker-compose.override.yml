@@ -1,0 +1,19 @@
+# Ergänzung zur offiziellen docker-compose.yml von Immich (Intel-Grafik, Festplatte).
+services:
+  immich-server:
+    extends:
+      file: hwaccel.transcoding.yml
+      service: quicksync
+    volumes:
+      # Vorhandener Fotoordner, nur lesend. Linken Pfad anpassen.
+      - /pfad/zu/deinen/fotos:/mnt/external/fotos:ro
+
+  immich-machine-learning:
+    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}-openvino
+    extends:
+      file: hwaccel.ml.yml
+      service: openvino
+
+  database:
+    environment:
+      DB_STORAGE_TYPE: "HDD"
